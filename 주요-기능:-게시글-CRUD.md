@@ -1,7 +1,6 @@
  🎓 학습 내용 정리: 
 - [Vue.js란?](https://velog.io/@bienlee/Vue-Vue.js-%EC%9E%85%EB%AC%B8)
 - [[vue] #6. 컴포넌트 통신](https://velog.io/@bienlee/vue-6.-%EC%BB%B4%ED%8F%AC%EB%84%8C%ED%8A%B8-%ED%86%B5%EC%8B%A0)
-- 
 
 ## 🌐 기능 요약
 - **공지사항(Notice Board)**: 웹 사이트 관련 공지사항을 제공합니다.

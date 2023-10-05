@@ -12,7 +12,9 @@
 - ```GlobalExceptionHandler```: 컨트롤러에서 발생하는 에러들을 처리합니다. 
 
 ### 🖼️ 구현 화면
-![image](https://github.com/gumgu/Spring-Vue-Board/assets/87007010/0c5b78a6-0af4-4dee-87d3-86414679f3bd)
+|로그인 오류|페이지 접근 오류|
+|---|---|
+|![image](https://github.com/gumgu/Spring-Vue-Board/assets/87007010/c3550368-29a7-40c9-b4d3-e2ce531848b5)|![image](https://github.com/gumgu/Spring-Vue-Board/assets/87007010/0c5b78a6-0af4-4dee-87d3-86414679f3bd)|
 
 #### 🔗 ErrorDTO (에러 DTO)
 - 프론트엔드에 에러와 관련된 정보를 전달하기 위한 DTO입니다.
@@ -94,6 +96,7 @@ public enum ErrorCode {
 <details>
 
 <summary>ErrorPage</summary>
+
 ```
 <template>
   <div class="error-page">
@@ -121,4 +124,111 @@ export default {
 ```
 
 </details>
-* * *
+
+#### 🔗 GlobalExceptionHandler (API 예외 처리 클래스)
+- 실제 컨트롤러에서 발생 가능한 예외를 처리하는 Global Exception Handler 입니다.
+
+<details>
+<summary>GlobalExceptionHandler</summary>
+
+```
+package com.study.global.error.handler;
+
+import com.study.global.api.dto.APIResult;
+import com.study.global.api.dto.State;
+import com.study.global.error.dto.ErrorCode;
+import com.study.global.error.dto.ErrorDTO;
+import com.study.global.error.exception.InvalidTokenException;
+import com.study.global.error.exception.LoginFailedException;
+import com.study.global.error.exception.NoSuchBoardSeqException;
+import io.jsonwebtoken.ExpiredJwtException;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+/**
+ * Exception을 다루기 위한 클래스 입니다.
+ * - Exception 발생 시,
+ * - APIResult. state : FAILURE(0)
+ * - APIResult. result : ErrorDTO(ErrorCode, message)
+ */
+@Slf4j
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    /**
+     * 잘못된 게시글 ID로 접근하는 경우, 에러 문자를 반환합니다.
+     *
+     * @param ex(NoSuchBoardIdException)
+     * @return ErrorDTO
+     */
+    @ExceptionHandler(NoSuchBoardSeqException.class)
+    public ResponseEntity<APIResult> handleNoSuchBoardIdException(NoSuchBoardSeqException ex) {
+        log.info("handleNoSuchBoardIdException 적용");
+
+        ErrorDTO errorDTO = new ErrorDTO(ErrorCode.NO_SUCH_BOARD_ID);
+
+        APIResult apiResult = new APIResult();
+        apiResult.setState(State.FAILURE);
+        apiResult.putResult("errorDTO", errorDTO);
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(apiResult);
+    }
+
+    /**
+     * 아이디, 비밀번호가 일치하지 않는경우, 로그인 오류 문자를 반환합니다.
+     */
+    @ExceptionHandler(LoginFailedException.class)
+    public ResponseEntity<APIResult> handleLoginFailedException(LoginFailedException ex) {
+        log.debug("LoginFailedException 적용");
+
+        ErrorDTO errorDTO = new ErrorDTO(ErrorCode.LOGIN_FAILED);
+
+        APIResult apiResult = new APIResult();
+        apiResult.setState(State.FAILURE);
+        apiResult.putResult("errorDTO", errorDTO);
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(apiResult);
+    }
+
+    /**
+     * refresh 토큰 갱신 중 발생할 수 있는 InvalidTokenException,
+     * ExpiredJwtException 예외를 다룹니다.
+     *
+     * @param ex InvalidTokenException
+     * @return ErrorDTO
+     */
+    @ExceptionHandler({InvalidTokenException.class, ExpiredJwtException.class})
+    public ResponseEntity handleInvalidTokenException(InvalidTokenException ex) {
+        log.info("handleInvalidTokenException 적용");
+
+        ErrorDTO errorDTO = new ErrorDTO(ErrorCode.INVALID_TOKEN);
+
+        APIResult apiResult = new APIResult();
+        apiResult.setState(State.FAILURE);
+        apiResult.putResult("errorDTO", errorDTO);
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(apiResult);
+    }
+
+    /**
+     * 예상되는 exception 외, 발생할 수 있는 Exception을 대비합니다.
+     * @param ex(Exception)
+     * @return ErrorDTO
+     */
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<APIResult> handleAllException(Exception ex) {
+        log.info("handleAllException 적용");
+
+        ErrorDTO errorDTO = new ErrorDTO(ErrorCode.EXCEPTION);
+
+        APIResult apiResult = new APIResult();
+        apiResult.setState(State.FAILURE);
+        apiResult.putResult("errorDTO", errorDTO);
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(apiResult);
+    }
+
+}
+```
+</details>
+

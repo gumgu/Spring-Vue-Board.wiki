@@ -1,5 +1,6 @@
  🎓 학습 내용 정리: 
 - [[Spring] 예외 처리와 오류 페이지](https://velog.io/@bienlee/Spring-%EC%98%88%EC%99%B8-%EC%B2%98%EB%A6%AC%EC%99%80-%EC%98%A4%EB%A5%98-%ED%8E%98%EC%9D%B4%EC%A7%80)
+- [[Spring] API 예외 처리](https://velog.io/@bienlee/Spring-API-%EC%98%88%EC%99%B8-%EC%B2%98%EB%A6%AC)
 
 ## 🌐 **에러 페이지(Error Page)**
 웹 사이트에서 발생할 수 있는 다양한 예외 상황에 대비하여 에러 페이지를 구현하고, 사용자에게 적절한 에러 메시지를 표시합니다.

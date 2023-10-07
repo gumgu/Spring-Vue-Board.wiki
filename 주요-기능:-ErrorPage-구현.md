@@ -6,7 +6,7 @@
 웹 사이트에서 발생할 수 있는 다양한 예외 상황에 대비하여 에러 페이지를 구현하고, 사용자에게 적절한 에러 메시지를 표시합니다.
 
 # 👪 사용자 페이지
-사용자 발생 예외를 통해 발생 가능한 예외 상황에 대응 했습니다. 
+사용자 정의 예외를 통해 발생 가능한 예외 상황에 대응 했습니다. 
 - ```ErrorCode.class```: 발생 가능한 에러를 정리하는 Enum 클래스 입니다.
 - ```ErrorDTO```: 프론트엔드에 Error와 관련된 정보를 전달하기 위한 DTO 입니다.
 - ```GlobalExceptionHandler```: 컨트롤러에서 발생하는 에러들을 처리합니다. 
@@ -353,10 +353,45 @@ export default axios;
 <details>
 
 * * * 
-
 # 🧑‍🔧 관리자 페이지
-사용자 발생 예외를 통해 발생 가능한 예외 상황에 대응 했습니다. 
-- ```ErrorCode.class```: 발생 가능한 에러를 정리하는 Enum 클래스 입니다.
-- ```ErrorDTO```: 프론트엔드에 Error와 관련된 정보를 전달하기 위한 DTO 입니다.
-- ```GlobalExceptionHandler```: 컨트롤러에서 발생하는 에러들을 처리합니다. 
-- ```axios.js```: axios로 발생 가능한 오류 상황을 정리합니다.
+스프링의 ```BasicErrorController```가 제공하는 기능을 이용해, ```resources/static/error``` 경로에 Http Status Code별 html 파일을 제공했습니다.
+
+### 🖼️ 구현 화면
+![image](https://github.com/gumgu/Spring-Vue-Board/assets/87007010/661415c8-bea5-4f33-8191-df8e2008653b)
+
+#### 🔗 4xx.html (에러 html 파일)
+<details>
+<summary></summary>
+
+```
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .error-container {
+            max-width: 600px;
+            margin: 20% auto;
+            padding: 20px;
+            text-align: center;
+            background-color: #fff;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+<div class="error-container">
+    <h2>Error Page</h2>
+    <p>잘못된 접근입니다.</p>
+    <a class="btn btn-primary" href="/admin/notices">홈으로 돌아가기</a>
+</div> <!-- /container -->
+</body>
+</html>
+```
+</details>
